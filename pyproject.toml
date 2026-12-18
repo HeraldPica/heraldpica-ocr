@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heraldpica-ocr"
+version = "0.1.0"
+description = "Independent OCR models: single-character, column, detection, layout and composition"
+requires-python = ">=3.11"
+dependencies = ["numpy", "Pillow", "heraldpica-charset"]
+
+[project.optional-dependencies]
+recog = ["paddlepaddle>=3.0", "opencv-python"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "../heraldpica-charset/src"]
+testpaths = ["tests"]
+markers = [
+  "vision: legacy parity and crop tests",
+  "paddle: requires the local Paddle runtime",
+]

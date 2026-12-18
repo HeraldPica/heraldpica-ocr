@@ -1,0 +1,44 @@
+schema_version: heraldpica-recog-config-v1
+id: ocr.rec/base-v1
+status: verified-legacy
+model:
+  logical_id: asset:weights/ocr-rec-base-v1
+  source_model: model:ocr-rec/base-v1
+  framework: paddle
+  architecture: GlyphNet
+  classes: 27681
+  charset_id: unknown
+  charset_digest: 13914d6159753bc7
+  charset_identity_status: unknown
+  verification: configs/weights.json
+  checkpoint_resolution: explicit --checkpoint; logical id names the external asset
+input:
+  height: 64
+  width: 64
+  channels: 1
+  color: grayscale
+  background: white
+  preprocessing: trim-to-ink, pad square, resize 64x64
+  normalization: uint8 / 255 * 2 - 1
+inference:
+  top_k: 5
+  reject_threshold: null
+  margin: 0.0
+  batch_size: 8
+  output_interface: ocr.rec.predictions
+  output_interface_version: 1
+evaluation:
+  scope: internal-only
+  thresholds: [0.0, 0.5, 0.8, 0.9, 0.95, 0.99]
+  denominator: in-charset labels with successful crop preparation; unknown labels and preparation failures reported separately
+environment:
+  python: "3.11"
+  paddle: "3.3.1"
+  cv2: "5.1.0"
+  device: cpu-or-cuda
+training:
+  entry: scripts/train_recog.py
+  checkpoint_format: paddle
+  epochs: 1
+  batch_size: 4
+  uses_scheduler_service: false

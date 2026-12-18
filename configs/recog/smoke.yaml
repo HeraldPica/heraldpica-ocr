@@ -1,0 +1,10 @@
+schema_version: heraldpica-recog-config-v1
+id: ocr.rec/smoke
+status: local-test-only
+model:
+  framework: paddle
+  architecture: GlyphNet
+  classes: 4
+input: {height: 64, width: 64, channels: 1, color: grayscale, normalization: "uint8 / 255 * 2 - 1"}
+training: {epochs: 1, batch_size: 4, learning_rate: 0.001, label_smoothing: 0.0, seed: 17, device: cpu}
+inference: {top_k: 3, reject_threshold: 0.0, margin: 0.0}

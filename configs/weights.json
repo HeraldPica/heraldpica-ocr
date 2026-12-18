@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "policy": "A checkpoint is loaded only when SHA-256 and size match exactly one entry. Logical ids name assets; local paths are supplied on the command line.",
+  "weights": [
+    {
+      "logical_id": "asset:weights/ocr-rec-base-v1",
+      "source_model": "model:ocr-rec/base-v1",
+      "sha256": "bb846b9d1b9d8f5b029ae0ae8f9ef407576c72b0cd7004add98b995ce77ea37a",
+      "size": 53146395,
+      "classes": 27681,
+      "charset_digest": "13914d6159753bc7",
+      "charset_identity_status": "unknown",
+      "framework": "paddle",
+      "architecture": "GlyphNet",
+      "legacy": true,
+      "observed_on": "2026-12-18",
+      "note": "Verified local legacy bundle: keys model/characters, 32 model tensors, embedded characters count 27681. Identity is unknown because the bundle has no explicit charset id; ordering equals legacy configs/charset.json."
+    }
+  ]
+}
